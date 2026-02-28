@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DLS 2025 - Ultimate Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #010816;
+            color: white;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            user-select: none;
+        }
+
+        .dls-gradient-bg {
+            background: radial-gradient(circle at center, #0a1e3d 0%, #010816 100%);
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+        }
+
+        /* Glassmorphism Cards */
+        .card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(12px);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 4px solid rgba(0, 0, 0, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px) scale(1.01);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .card-header {
+            padding: 10px 15px;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-style: italic;
+        }
+
+        /* Brand Colors */
+        .bg-career { background: linear-gradient(90deg, #e11d48, #9f1239); }
+        .bg-live { background: linear-gradient(90deg, #2563eb, #1e40af); }
+        .bg-exhibition { background: linear-gradient(90deg, #0d9488, #0f766e); }
+        .bg-training { background: linear-gradient(90deg, #4b5563, #1f2937); }
+        .bg-stadium { background: linear-gradient(90deg, #8b5cf6, #6d28d9); }
+
+        /* Pitch & Players */
+        .pitch {
+            background: #143314;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.05) 2px, transparent 2px),
+                linear-gradient(90deg, rgba(255,255,255,0.05) 2px, transparent 2px);
+            background-size: 10% 100%;
+            border: 3px solid rgba(255,255,255,0.3);
+            position: relative;
+            border-radius: 8px;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        .player-card {
+            width: 75px;
+            padding: 4px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 800;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .gold { background: linear-gradient(135deg, #fcd34d 0%, #d97706 100%); color: #451a03; }
+        .blue { background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%); color: white; }
+
+        .player-avatar {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            margin: 0 auto 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        /* Penalty Game */
+        .goal-post {
+            width: 80%;
+            height: 200px;
+            border: 10px solid white;
+            border-bottom: none;
+            margin: 40px auto;
+            position: relative;
+            background: rgba(255,255,255,0.05);
+            box-shadow: 0 -20px 50px rgba(255,255,255,0.1);
+        }
+
+        .ball {
+            width: 35px;
+            height: 35px;
+            background: radial-gradient(circle at 30% 30%, #fff, #999);
+            border-radius: 50%;
+            position: absolute;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10;
+        }
+
+        .keeper {
+            width: 50px;
+            height: 70px;
+            background: #ef4444;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: 0.4s;
+            border-radius: 6px;
+            border: 2px solid white;
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .animate-page { animation: slideIn 0.3s ease-out; }
+
+    </style>
+</head>
+<body onclick="playTap()">
+    <div class="dls-gradient-bg"></div>
+
+    <!-- Header / Nav -->
+    <header class="h-16 flex justify-between items-center px-6 bg-black/60 border-b border-white/5 backdrop-blur-md">
+        <div class="flex items-center gap-4">
+            <button onclick="nav('main')" class="w-10 h-10 bg-blue-600 rounded flex items-center justify-center hover:bg-blue-500 transition">
+                <i class="fas fa-home"></i>
+            </button>
+            <div class="h-8 w-[1px] bg-white/10"></div>
+            <div class="bg-emerald-600/90 px-4 py-1 rounded-sm border-l-4 border-yellow-400 font-black italic text-[11px] tracking-tight">
+                MIDFIELD CLASSIC <span class="ml-2 font-normal opacity-70">4d 12h</span>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-6">
+            <div class="flex items-center gap-2 bg-black/40 px-4 py-1.5 rounded-full border border-white/10">
+                <i class="fas fa-gem text-cyan-400"></i>
+                <span class="font-black text-sm">450</span>
+                <div class="w-4 h-4 bg-blue-500 rounded-full flex items-center justify-center text-[10px]">+</div>
+            </div>
+            <div class="flex items-center gap-2 bg-black/40 px-4 py-1.5 rounded-full border border-white/10">
+                <i class="fas fa-coins text-yellow-500"></i>
+                <span class="font-black text-sm">12,450</span>
+                <div class="w-4 h-4 bg-orange-500 rounded-full flex items-center justify-center text-[10px]">+</div>
+            </div>
+            <div class="flex items-center gap-3 bg-blue-900/40 p-1 pr-4 rounded-lg border border-white/5">
+                <div class="w-9 h-9 bg-gradient-to-br from-blue-400 to-blue-700 rounded-lg flex items-center justify-center border border-white/20">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="leading-none">
+                    <div class="text-[10px] font-black italic opacity-60">ADMIN</div>
+                    <div class="text-[11px] font-black text-blue-300">DLS PRO 2025</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="app" class="p-6 h-[calc(100vh-64px)] overflow-hidden">
+        <!-- Content injected here -->
+    </main>
+
+    <!-- Navigation Templates -->
+    <div id="views" class="hidden">
+        
+        <!-- 1. MAIN MENU -->
+        <div id="view-main" class="grid grid-cols-12 gap-5 h-full animate-page">
+            <div class="col-span-7 card flex flex-col" onclick="nav('career')">
+                <div class="card-header bg-career"><span>Career Mode</span> <i class="fas fa-chevron-right"></i></div>
+                <div class="p-6 flex-1 flex gap-8 items-center">
+                    <div class="w-32 h-32 bg-blue-600/10 rounded-full border-8 border-blue-500/30 flex items-center justify-center">
+                         <i class="fas fa-shield-alt text-6xl text-blue-400"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-4xl font-black italic tracking-tighter uppercase">Manchester United</h2>
+                        <div class="flex text-yellow-400 gap-1 my-2">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-xs text-gray-400 font-bold uppercase mt-4">Division: Academy League | Rank: 1st</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-span-5 grid grid-rows-2 gap-5">
+                <div class="card flex flex-col" onclick="nav('penalty')">
+                    <div class="card-header bg-live"><span>Penalty Training</span> <i class="fas fa-futbol"></i></div>
+                    <div class="p-6 flex items-center justify-center gap-4">
+                         <div class="text-3xl font-black italic">PRACTICE</div>
+                         <div class="bg-blue-600 px-4 py-1 rounded font-bold skew-x-[-15deg]">START</div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-5">
+                    <div class="card flex flex-col" onclick="nav('transfers')">
+                         <div class="card-header bg-exhibition"><span>Transfers</span> <i class="fas fa-exchange-alt"></i></div>
+                         <div class="p-4 text-center">
+                             <div class="text-xs font-bold text-teal-400 uppercase">Live Market</div>
+                             <div class="text-xl font-black">24 New</div>
+                         </div>
+                    </div>
+                    <div class="card flex flex-col" onclick="nav('stadium')">
+                         <div class="card-header bg-stadium"><span>My Club</span> <i class="fas fa-landmark"></i></div>
+                         <div class="p-4 text-center">
+                             <div class="text-xs font-bold text-purple-400 uppercase">Stadium</div>
+                             <div class="text-xl font-black">Level 4</div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Links -->
+            <div class="col-span-12 grid grid-cols-4 gap-4 mt-auto">
+                <div class="card bg-white/5 p-4 flex items-center gap-4" onclick="nav('career')">
+                    <i class="fas fa-users text-blue-400 text-2xl"></i>
+                    <div><div class="text-[10px] font-bold opacity-50 uppercase">Team</div><div class="font-black italic">MANAGEMENT</div></div>
+                </div>
+                <div class="card bg-white/5 p-4 flex items-center gap-4" onclick="nav('transfers')">
+                    <i class="fas fa-shopping-cart text-yellow-500 text-2xl"></i>
+                    <div><div class="text-[10px] font-bold opacity-50 uppercase">Store</div><div class="font-black italic">TRANSFER HUB</div></div>
+                </div>
+                <div class="card bg-white/5 p-4 flex items-center gap-4">
+                    <i class="fas fa-trophy text-purple-500 text-2xl"></i>
+                    <div><div class="text-[10px] font-bold opacity-50 uppercase">Season</div><div class="font-black italic">PASS</div></div>
+                </div>
+                <div class="card bg-white/5 p-4 flex items-center gap-4">
+                    <i class="fas fa-cog text-gray-400 text-2xl"></i>
+                    <div><div class="text-[10px] font-bold opacity-50 uppercase">Settings</div><div class="font-black italic">OPTIONS</div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. TEAM / CAREER VIEW -->
+        <div id="view-career" class="grid grid-cols-12 gap-6 h-full animate-page">
+            <div class="col-span-3 space-y-4">
+                <div class="card p-4 bg-blue-900/20">
+                    <h3 class="text-xs font-bold text-blue-400 uppercase mb-4">Formation</h3>
+                    <div class="text-4xl font-black italic">4 - 3 - 3</div>
+                    <div class="mt-4 flex gap-2">
+                        <button class="bg-gray-700 px-3 py-1 text-xs rounded font-bold">ATT</button>
+                        <button class="bg-blue-600 px-3 py-1 text-xs rounded font-bold">BAL</button>
+                        <button class="bg-gray-700 px-3 py-1 text-xs rounded font-bold">DEF</button>
+                    </div>
+                </div>
+                <div class="card p-4 bg-blue-900/20">
+                    <h3 class="text-xs font-bold text-blue-400 uppercase mb-2">Team Stats</h3>
+                    <div class="space-y-2 text-xs">
+                        <div class="flex justify-between"><span>Attack</span><span class="text-yellow-400">88%</span></div>
+                        <div class="flex justify-between"><span>Defense</span><span class="text-blue-400">84%</span></div>
+                    </div>
+                </div>
+                <button onclick="nav('main')" class="w-full bg-red-600/20 border border-red-600/50 py-3 rounded-lg font-black uppercase text-xs hover:bg-red-600 transition">Back to Menu</button>
+            </div>
+
+            <div class="col-span-9 pitch flex flex-col justify-around p-8">
+                <div class="flex justify-around">
+                    <div class="player-card gold"><div class="player-avatar"><i class="fas fa-user-ninja"></i></div>87<br>VINI JR.</div>
+                    <div class="player-card gold"><div class="player-avatar"><i class="fas fa-user-tie"></i></div>92<br>HAALAND</div>
+                    <div class="player-card gold"><div class="player-avatar"><i class="fas fa-user-astronaut"></i></div>85<br>YAMAL</div>
+                </div>
+                <div class="flex justify-around px-16">
+                    <div class="player-card gold"><div class="player-avatar"><i class="fas fa-user-secret"></i></div>88<br>BELLINGHAM</div>
+                    <div class="player-card blue"><div class="player-avatar"><i class="fas fa-user"></i></div>84<br>PEDRI</div>
+                </div>
+                <div class="flex justify-around">
+                    <div class="player-card blue"><div class="player-avatar"><i class="fas fa-user"></i></div>86<br>VAN DIJK</div>
+                    <div class="player-card gold"><div class="player-avatar"><i class="fas fa-user-shield"></i></div>91<br>COURTOIS</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. TRANSFERS VIEW -->
+        <div id="view-transfers" class="h-full animate-page">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-black italic uppercase">Live Transfer Market</h2>
+                <div class="text-xs font-bold text-gray-500">REFRESHES IN: 04:22</div>
+            </div>
+            <div class="grid grid-cols-4 gap-6">
+                <!-- Transfer Cards -->
+                <div class="card p-4 flex flex-col items-center">
+                    <div class="player-card gold mb-4"><div class="player-avatar"><i class="fas fa-user"></i></div>84<br>MBAPPE</div>
+                    <div class="text-yellow-500 font-black flex items-center gap-2"><i class="fas fa-coins"></i> 2,650</div>
+                    <button class="mt-4 w-full bg-blue-600 py-2 rounded text-xs font-bold">SIGN PLAYER</button>
+                </div>
+                <div class="card p-4 flex flex-col items-center">
+                    <div class="player-card gold mb-4"><div class="player-avatar"><i class="fas fa-user"></i></div>81<br>LOOKMAN</div>
+                    <div class="text-yellow-500 font-black flex items-center gap-2"><i class="fas fa-coins"></i> 1,980</div>
+                    <button class="mt-4 w-full bg-blue-600 py-2 rounded text-xs font-bold">SIGN PLAYER</button>
+                </div>
+                <div class="card p-4 flex flex-col items-center">
+                    <div class="player-card blue mb-4"><div class="player-avatar"><i class="fas fa-user"></i></div>79<br>RASHFORD</div>
+                    <div class="text-yellow-500 font-black flex items-center gap-2"><i class="fas fa-coins"></i> 1,450</div>
+                    <button class="mt-4 w-full bg-blue-600 py-2 rounded text-xs font-bold">SIGN PLAYER</button>
+                </div>
+                <!-- Scout & Agent -->
+                <div class="space-y-4">
+                    <div class="card bg-blue-900/40 p-4">
+                        <div class="text-[10px] font-black text-blue-400 mb-2">SCOUT</div>
+                        <p class="text-[10px] opacity-60 mb-4">Find random rare players</p>
+                        <button class="w-full bg-yellow-600 py-2 rounded text-[10px] font-black"><i class="fas fa-gem"></i> 500 GEMS</button>
+                    </div>
+                    <div class="card bg-purple-900/40 p-4">
+                        <div class="text-[10px] font-black text-purple-400 mb-2">AGENT</div>
+                        <p class="text-[10px] opacity-60 mb-4">Guaranteed 80+ player</p>
+                        <button class="w-full bg-blue-600 py-2 rounded text-[10px] font-black"><i class="fas fa-gem"></i> 350 GEMS</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. STADIUM VIEW -->
+        <div id="view-stadium" class="grid grid-cols-12 gap-6 h-full animate-page">
+            <div class="col-span-8 card relative">
+                <div class="card-header bg-stadium"><span>Old Trafford - Theatre of Dreams</span></div>
+                <div class="p-8 h-full flex items-center justify-center">
+                    <div class="text-center">
+                        <i class="fas fa-landmark text-9xl text-white/10 mb-6"></i>
+                        <h3 class="text-5xl font-black italic">STADIUM LEVEL 4</h3>
+                        <p class="text-gray-400 mt-2 font-bold uppercase tracking-widest">Capacity: 75,000 Seats</p>
+                    </div>
+                </div>
+                <div class="absolute bottom-6 right-6 flex gap-4">
+                    <button class="bg-blue-600 px-6 py-2 rounded font-black italic uppercase">Upgrade Capacity</button>
+                    <button class="bg-purple-600 px-6 py-2 rounded font-black italic uppercase">Customise</button>
+                </div>
+            </div>
+            <div class="col-span-4 space-y-6">
+                <div class="card p-6">
+                    <div class="text-xs font-bold text-blue-400 mb-4">STADIUM STATS</div>
+                    <div class="space-y-4">
+                        <div class="flex justify-between"><span>Match Bonus</span><span class="text-green-400 font-bold">+25%</span></div>
+                        <div class="flex justify-between"><span>Commercial</span><span class="text-green-400 font-bold">+10%</span></div>
+                    </div>
+                </div>
+                <div class="card p-6 bg-yellow-600/10 border-yellow-500/30">
+                    <div class="text-xs font-bold text-yellow-500 mb-4">NEXT UPGRADE</div>
+                    <p class="text-xs opacity-60 mb-4">Level 5 unlocks elite medical centre</p>
+                    <div class="text-xl font-black italic"><i class="fas fa-coins text-yellow-500"></i> 4,500</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. PENALTY VIEW -->
+        <div id="view-penalty" class="flex flex-col items-center h-full animate-page">
+             <div class="text-center mb-4">
+                <h2 class="text-3xl font-black italic uppercase">PENALTY SHOOTOUT</h2>
+                <div class="flex justify-center gap-2 mt-2">
+                    <span id="p-score" class="bg-blue-600 px-4 py-1 rounded font-black">Score: 0</span>
+                </div>
+             </div>
+
+             <div class="goal-post" id="goal">
+                <div class="keeper" id="gk"></div>
+                
+                <!-- Targets -->
+                <div class="absolute inset-0 grid grid-cols-3 grid-rows-2">
+                    <div class="cursor-crosshair hover:bg-white/10" onclick="kick(1)"></div>
+                    <div class="cursor-crosshair hover:bg-white/10" onclick="kick(2)"></div>
+                    <div class="cursor-crosshair hover:bg-white/10" onclick="kick(3)"></div>
+                    <div class="cursor-crosshair hover:bg-white/10" onclick="kick(4)"></div>
+                    <div class="cursor-crosshair hover:bg-white/10" onclick="kick(5)"></div>
+                    <div class="cursor-crosshair hover:bg-white/10" onclick="kick(6)"></div>
+                </div>
+
+                <div class="ball" id="ball"><i class="fas fa-futbol text-black/20 text-[10px] m-auto"></i></div>
+             </div>
+
+             <div class="mt-20 flex flex-col items-center">
+                 <button onclick="resetBall()" class="bg-blue-600 px-12 py-3 rounded-full font-black italic uppercase shadow-lg hover:bg-blue-500 transition">Reset Ball</button>
+                 <div class="mt-6 flex items-center gap-4 card p-3 bg-black/40">
+                     <div class="w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center text-black font-black">87</div>
+                     <div><div class="text-[10px] font-bold opacity-50">STRIKER</div><div class="font-black italic">VINI JR.</div></div>
+                 </div>
+             </div>
+        </div>
+
+    </div>
+
+    <!-- UI Overlay Toast -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-blue-600 px-8 py-3 rounded-full font-black shadow-2xl opacity-0 transition-all pointer-events-none z-50 transform scale-90">
+        GOAL!
+    </div>
+
+    <script>
+        const app = document.getElementById('app');
+        const views = document.getElementById('views');
+        let score = 0;
+
+        function nav(viewId) {
+            const template = document.getElementById('view-' + viewId);
+            app.style.opacity = '0';
+            setTimeout(() => {
+                app.innerHTML = template.innerHTML;
+                app.style.opacity = '1';
+                if(viewId === 'penalty') resetBall();
+            }, 200);
+        }
+
+        // Penalty Logic
+        function kick(zone) {
+            const ball = document.getElementById('ball');
+            const gk = document.getElementById('gk');
+            const scoreDisplay = document.getElementById('p-score');
+            
+            const gkZone = Math.floor(Math.random() * 6) + 1;
+            
+            const positions = {
+                1: { t: '20%', l: '20%' }, 2: { t: '20%', l: '50%' }, 3: { t: '20%', l: '80%' },
+                4: { t: '65%', l: '20%' }, 5: { t: '65%', l: '50%' }, 6: { t: '65%', l: '80%' }
+            };
+
+            // Move GK
+            gk.style.top = positions[gkZone].t;
+            gk.style.left = positions[gkZone].l;
+
+            // Move Ball
+            ball.style.bottom = 'auto';
+            ball.style.top = positions[zone].t;
+            ball.style.left = positions[zone].l;
+            ball.style.transform = 'translate(-50%, -50%) scale(0.5)';
+
+            setTimeout(() => {
+                if(zone === gkZone) {
+                    showToast("SAVED! 🧤", "bg-red-600");
+                    ball.style.left = (parseInt(positions[zone].l) + 15) + '%';
+                } else {
+                    score++;
+                    scoreDisplay.innerText = "Score: " + score;
+                    showToast("GOAL! ⚽", "bg-green-600");
+                }
+            }, 400);
+        }
+
+        function resetBall() {
+            const ball = document.getElementById('ball');
+            const gk = document.getElementById('gk');
+            if(!ball) return;
+            ball.style.transition = 'none';
+            ball.style.bottom = '-60px';
+            ball.style.top = 'auto';
+            ball.style.left = '50%';
+            ball.style.transform = 'translateX(-50%) scale(1)';
+            gk.style.top = '50%';
+            gk.style.left = '50%';
+            setTimeout(() => ball.style.transition = 'all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)', 50);
+        }
+
+        function showToast(msg, colorClass) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.className = `fixed top-20 left-1/2 -translate-x-1/2 px-8 py-3 rounded-full font-black shadow-2xl transition-all z-50 ${colorClass}`;
+            toast.style.opacity = '1';
+            toast.style.transform = 'translateX(-50%) scale(1.1)';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-50%) scale(0.9)';
+            }, 1500);
+        }
+
+        function playTap() { console.log("UI Tap"); }
+
+        // Start App
+        window.onload = () => nav('main');
+    </script>
+</body>
+</html>
